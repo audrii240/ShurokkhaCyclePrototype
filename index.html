@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shurokkha Cycle</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20131a;
+      --muted: #6d5962;
+      --line: #eadce2;
+      --surface: #fff8fa;
+      --paper: #ffffff;
+      --rose: #c83768;
+      --rose-dark: #8f1f49;
+      --teal: #087f7a;
+      --mint: #dff6ef;
+      --amber: #fff0c9;
+      --blue: #e8f1ff;
+      --shadow: 0 14px 36px rgba(67, 34, 48, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(200, 55, 104, .14), transparent 34rem),
+        linear-gradient(145deg, #fff7f4 0%, #f5fbff 44%, #fff9fc 100%);
+    }
+
+    button, input, textarea { font: inherit; }
+
+    .app-shell {
+      width: min(430px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    header {
+      padding: 18px 18px 12px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--rose), #fb9a8e);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: 1.08rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+
+    .lang {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      background: #fff;
+    }
+
+    .lang button {
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      color: var(--muted);
+      cursor: pointer;
+      min-width: 45px;
+    }
+
+    .lang button.active {
+      color: #fff;
+      background: var(--rose);
+      font-weight: 700;
+    }
+
+    main {
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .hero {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 8px;
+      background:
+        linear-gradient(140deg, rgba(200, 55, 104, .92), rgba(8, 127, 122, .82)),
+        url("https://images.unsplash.com/photo-1516585427167-9f4af9627e6c?auto=format&fit=crop&w=900&q=80");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      min-height: 192px;
+      align-content: end;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      font-size: 1.65rem;
+      line-height: 1.08;
+      letter-spacing: 0;
+      max-width: 12ch;
+    }
+
+    .hero p {
+      font-size: .94rem;
+      line-height: 1.45;
+      max-width: 31ch;
+      color: rgba(255,255,255,.9);
+    }
+
+    .section {
+      padding: 18px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 8px 18px rgba(67, 34, 48, .06);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      min-height: 90px;
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 6px;
+    }
+
+    .stat strong {
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--rose-dark);
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .day.period {
+      background: #ffe3ea;
+      color: var(--rose-dark);
+      border-color: #f6b4c7;
+      font-weight: 800;
+    }
+
+    .day.fertile {
+      background: var(--mint);
+      color: #075f5c;
+      border-color: #a4ded6;
+      font-weight: 700;
+    }
+
+    .day.today {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 11px;
+      cursor: pointer;
+      min-height: 39px;
+    }
+
+    .chip.selected {
+      border-color: var(--rose);
+      background: #ffe9f0;
+      color: var(--rose-dark);
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 12px;
+      min-height: 44px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .primary {
+      border: 0;
+      border-radius: 8px;
+      background: var(--rose);
+      color: #fff;
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .result {
+      display: grid;
+      gap: 10px;
+      border-left: 4px solid var(--teal);
+      background: #f1fffb;
+    }
+
+    .result.warning {
+      border-left-color: #c98200;
+      background: var(--amber);
+    }
+
+    .result.urgent {
+      border-left-color: #b11939;
+      background: #fff0f3;
+    }
+
+    .qa-item {
+      display: grid;
+      gap: 8px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .qa-item:last-child { border-bottom: 0; }
+
+    .knowledge {
+      background: var(--blue);
+      border-color: #bed4f8;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .mini-pill {
+      flex: 0 0 auto;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 10px 12px;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
+
+    .nav button {
+      min-height: 52px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      display: grid;
+      gap: 3px;
+      place-items: center;
+      cursor: pointer;
+      font-size: .74rem;
+    }
+
+    .nav button span:first-child {
+      font-size: 1.18rem;
+      line-height: 1;
+    }
+
+    .nav button.active {
+      color: var(--rose-dark);
+      background: #ffe9f0;
+      font-weight: 800;
+    }
+
+    .notice {
+      font-size: .78rem;
+      line-height: 1.45;
+      color: var(--muted);
+      background: #fff;
+      border: 1px dashed #d8bdc7;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    @media (min-width: 740px) {
+      body { padding: 28px 0; }
+      .app-shell {
+        min-height: calc(100vh - 56px);
+        border-radius: 24px;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">SC</div>
+          <div>
+            <h1 data-i18n="appName">Shurokkha Cycle</h1>
+            <p class="subtle" data-i18n="tagline">Track, learn, and ask safely</p>
+          </div>
+        </div>
+        <div class="lang" aria-label="Language">
+          <button class="active" data-lang="en">EN</button>
+          <button data-lang="bn">BN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen active" id="home">
+        <div class="hero">
+          <div>
+            <h2 data-i18n="heroTitle">Know your cycle. Trust your body.</h2>
+            <p data-i18n="heroText">A private reproductive health companion for period tracking, symptom awareness, and daily learning.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="subtle" data-i18n="cycleDay">Cycle day</span>
+              <strong>18</strong>
+            </div>
+            <div class="stat">
+              <span class="subtle" data-i18n="nextPeriod">Next period</span>
+              <strong data-i18n="days8">8d</strong>
+            </div>
+            <div class="stat">
+              <span class="subtle" data-i18n="mood">Mood</span>
+              <strong data-i18n="calm">Calm</strong>
+            </div>
+          </div>
+
+          <div class="card knowledge">
+            <div class="section-title">
+              <h2 data-i18n="dailyTitle">Knowledge of the day</h2>
+              <span class="mini-pill" data-i18n="twoMin">2 min</span>
+            </div>
+            <p class="subtle" style="margin-top:8px" data-i18n="dailyText">A cycle that varies a little month to month can be normal. Sudden major changes, very heavy bleeding, or severe pain deserve attention.</p>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="quickLog">Quick log</h2>
+            <div class="chips" style="margin-top:12px">
+              <button class="chip" data-i18n="cramps">Cramps</button>
+              <button class="chip" data-i18n="headache">Headache</button>
+              <button class="chip" data-i18n="heavyFlow">Heavy flow</button>
+              <button class="chip" data-i18n="spotting">Spotting</button>
+              <button class="chip" data-i18n="discharge">Discharge</button>
+              <button class="chip" data-i18n="moodSwing">Mood swing</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="track">
+        <div class="section" style="padding-top:0">
+          <div class="section-title">
+            <h2 data-i18n="trackerTitle">Cycle tracker</h2>
+            <span class="mini-pill" data-i18n="private">Private</span>
+          </div>
+          <div class="card">
+            <div class="calendar" aria-label="Cycle calendar">
+              <div class="day period">1</div><div class="day period">2</div><div class="day period">3</div><div class="day period">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div>
+              <div class="day">8</div><div class="day fertile">9</div><div class="day fertile">10</div><div class="day fertile">11</div><div class="day fertile">12</div><div class="day fertile">13</div><div class="day fertile">14</div>
+              <div class="day fertile">15</div><div class="day fertile">16</div><div class="day fertile">17</div><div class="day today">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div>
+              <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div>
+            </div>
+            <div class="pill-row" style="margin-top:14px">
+              <span class="mini-pill" data-i18n="legendPeriod">Period</span>
+              <span class="mini-pill" data-i18n="legendFertile">Estimated fertile days</span>
+              <span class="mini-pill" data-i18n="legendToday">Today</span>
+            </div>
+          </div>
+
+          <div class="card form-grid">
+            <h2 data-i18n="periodDetails">Period details</h2>
+            <label><span data-i18n="lastStart">Last period start date</span><input type="date" value="2026-06-01"></label>
+            <label><span data-i18n="cycleLength">Usual cycle length</span><input type="number" value="28" min="15" max="60"></label>
+            <label><span data-i18n="periodLength">Usual period length</span><input type="number" value="5" min="1" max="15"></label>
+            <button class="primary" data-i18n="saveTracker">Update prediction</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="symptoms">
+        <div class="section" style="padding-top:0">
+          <h2 data-i18n="symptomTitle">Symptom check</h2>
+          <p class="notice" data-i18n="medicalNotice">This tool cannot diagnose disease. It helps you notice patterns and decide when to contact a qualified health professional.</p>
+          <div class="card form-grid">
+            <label><span data-i18n="chooseSymptoms">Choose symptoms</span></label>
+            <div class="chips" id="symptomChips">
+              <button class="chip" data-risk="urgent" data-i18n="soaking">Soaking pad hourly</button>
+              <button class="chip" data-risk="warning" data-i18n="severePain">Severe pain</button>
+              <button class="chip" data-risk="urgent" data-i18n="pregBleeding">Bleeding in pregnancy</button>
+              <button class="chip" data-risk="warning" data-i18n="missed3">No period 3 months</button>
+              <button class="chip" data-risk="warning" data-i18n="painSex">Pain during sex</button>
+              <button class="chip" data-risk="urgent" data-i18n="feverPain">Fever + pelvic pain</button>
+              <button class="chip" data-risk="normal" data-i18n="mildCramps">Mild cramps</button>
+              <button class="chip" data-risk="normal" data-i18n="breastTender">Breast tenderness</button>
+            </div>
+            <button class="primary" id="checkBtn" data-i18n="checkSymptoms">Check guidance</button>
+          </div>
+          <div class="card result" id="resultBox">
+            <h3 data-i18n="defaultResultTitle">Start with what you feel</h3>
+            <p class="subtle" data-i18n="defaultResultText">Select symptoms to get practical next steps and red flags to watch for.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="learn">
+        <div class="section" style="padding-top:0">
+          <h2 data-i18n="learnTitle">Ask and learn</h2>
+          <div class="card form-grid">
+            <label><span data-i18n="askLabel">Ask privately about your body</span><textarea data-i18n-placeholder="askPlaceholder" placeholder="Example: Is brown discharge before my period normal?"></textarea></label>
+            <button class="primary" data-i18n="askButton">Ask health guide</button>
+            <p class="notice" data-i18n="aiNotice">In the full app, answers should be reviewed against medical sources, avoid diagnosis, and show urgent care warnings when needed.</p>
+          </div>
+
+          <div class="card">
+            <div class="qa-item">
+              <h3 data-i18n="q1">What counts as heavy bleeding?</h3>
+              <p class="subtle" data-i18n="a1">Bleeding that soaks pads very quickly, lasts more than a week, or includes large clots should be discussed with a clinician.</p>
+            </div>
+            <div class="qa-item">
+              <h3 data-i18n="q2">Can stress change my period?</h3>
+              <p class="subtle" data-i18n="a2">Yes. Stress, weight change, illness, travel, thyroid issues, PCOS, pregnancy, and some medicines can affect timing.</p>
+            </div>
+            <div class="qa-item">
+              <h3 data-i18n="q3">When is pain not normal?</h3>
+              <p class="subtle" data-i18n="a3">Pain that stops daily life, gets worse over time, happens outside periods, or comes with fever needs medical attention.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-screen="home"><span>⌂</span><span data-i18n="navHome">Home</span></button>
+      <button data-screen="track"><span>◌</span><span data-i18n="navTrack">Track</span></button>
+      <button data-screen="symptoms"><span>!</span><span data-i18n="navCheck">Check</span></button>
+      <button data-screen="learn"><span>?</span><span data-i18n="navLearn">Learn</span></button>
+    </nav>
+  </div>
+
+  <script>
+    const copy = {
+      en: {
+        appName: "Shurokkha Cycle",
+        tagline: "Track, learn, and ask safely",
+        heroTitle: "Know your cycle. Trust your body.",
+        heroText: "A private reproductive health companion for period tracking, symptom awareness, and daily learning.",
+        cycleDay: "Cycle day",
+        nextPeriod: "Next period",
+        days8: "8d",
+        mood: "Mood",
+        calm: "Calm",
+        dailyTitle: "Knowledge of the day",
+        twoMin: "2 min",
+        dailyText: "A cycle that varies a little month to month can be normal. Sudden major changes, very heavy bleeding, or severe pain deserve attention.",
+        quickLog: "Quick log",
+        cramps: "Cramps",
+        headache: "Headache",
+        heavyFlow: "Heavy flow",
+        spotting: "Spotting",
+        discharge: "Discharge",
+        moodSwing: "Mood swing",
+        trackerTitle: "Cycle tracker",
+        private: "Private",
+        legendPeriod: "Period",
+        legendFertile: "Estimated fertile days",
+        legendToday: "Today",
+        periodDetails: "Period details",
+        lastStart: "Last period start date",
+        cycleLength: "Usual cycle length",
+        periodLength: "Usual period length",
+        saveTracker: "Update prediction",
+        symptomTitle: "Symptom check",
+        medicalNotice: "This tool cannot diagnose disease. It helps you notice patterns and decide when to contact a qualified health professional.",
+        chooseSymptoms: "Choose symptoms",
+        soaking: "Soaking pad hourly",
+        severePain: "Severe pain",
+        pregBleeding: "Bleeding in pregnancy",
+        missed3: "No period 3 months",
+        painSex: "Pain during sex",
+        feverPain: "Fever + pelvic pain",
+        mildCramps: "Mild cramps",
+        breastTender: "Breast tenderness",
+        checkSymptoms: "Check guidance",
+        defaultResultTitle: "Start with what you feel",
+        defaultResultText: "Select symptoms to get practical next steps and red flags to watch for.",
+        urgentTitle: "Urgent care may be needed",
+        urgentText: "Your selections include red flags such as very heavy bleeding, pregnancy bleeding, or fever with pelvic pain. Please seek urgent medical advice or emergency care.",
+        warningTitle: "Book a health visit",
+        warningText: "These symptoms may be linked with conditions such as endometriosis, fibroids, infection, PCOS, thyroid changes, or pregnancy. A clinician can help confirm the cause.",
+        normalTitle: "Track and care at home",
+        normalText: "Mild cyclic symptoms can be common. Log timing, flow, pain level, sleep, mood, and triggers so patterns are easier to discuss if they change.",
+        learnTitle: "Ask and learn",
+        askLabel: "Ask privately about your body",
+        askPlaceholder: "Example: Is brown discharge before my period normal?",
+        askButton: "Ask health guide",
+        aiNotice: "In the full app, answers should be reviewed against medical sources, avoid diagnosis, and show urgent care warnings when needed.",
+        q1: "What counts as heavy bleeding?",
+        a1: "Bleeding that soaks pads very quickly, lasts more than a week, or includes large clots should be discussed with a clinician.",
+        q2: "Can stress change my period?",
+        a2: "Yes. Stress, weight change, illness, travel, thyroid issues, PCOS, pregnancy, and some medicines can affect timing.",
+        q3: "When is pain not normal?",
+        a3: "Pain that stops daily life, gets worse over time, happens outside periods, or comes with fever needs medical attention.",
+        navHome: "Home",
+        navTrack: "Track",
+        navCheck: "Check",
+        navLearn: "Learn"
+      },
+      bn: {
+        appName: "সুরক্ষা সাইকেল",
+        tagline: "নিরাপদে ট্র্যাক, শেখা ও প্রশ্ন",
+        heroTitle: "আপনার সাইকেল জানুন। শরীরকে বিশ্বাস করুন।",
+        heroText: "পিরিয়ড ট্র্যাকিং, লক্ষণ বোঝা এবং প্রতিদিন শেখার জন্য ব্যক্তিগত স্বাস্থ্য সহচর।",
+        cycleDay: "সাইকেলের দিন",
+        nextPeriod: "পরের পিরিয়ড",
+        days8: "৮ দিন",
+        mood: "মুড",
+        calm: "শান্ত",
+        dailyTitle: "আজকের জ্ঞান",
+        twoMin: "২ মিনিট",
+        dailyText: "মাসে মাসে সাইকেলে সামান্য পরিবর্তন স্বাভাবিক হতে পারে। হঠাৎ বড় পরিবর্তন, খুব বেশি রক্তপাত, বা তীব্র ব্যথা হলে গুরুত্ব দিন।",
+        quickLog: "দ্রুত লগ",
+        cramps: "ক্র্যাম্প",
+        headache: "মাথাব্যথা",
+        heavyFlow: "বেশি রক্তপাত",
+        spotting: "স্পটিং",
+        discharge: "স্রাব",
+        moodSwing: "মুড বদল",
+        trackerTitle: "সাইকেল ট্র্যাকার",
+        private: "ব্যক্তিগত",
+        legendPeriod: "পিরিয়ড",
+        legendFertile: "সম্ভাব্য ফার্টাইল দিন",
+        legendToday: "আজ",
+        periodDetails: "পিরিয়ডের তথ্য",
+        lastStart: "শেষ পিরিয়ড শুরুর তারিখ",
+        cycleLength: "সাধারণ সাইকেল দৈর্ঘ্য",
+        periodLength: "সাধারণ পিরিয়ড দৈর্ঘ্য",
+        saveTracker: "প্রেডিকশন আপডেট",
+        symptomTitle: "লক্ষণ চেক",
+        medicalNotice: "এই টুল রোগ নির্ণয় করে না। এটি প্যাটার্ন বুঝতে এবং কখন চিকিৎসকের সাথে কথা বলা দরকার তা ভাবতে সাহায্য করে।",
+        chooseSymptoms: "লক্ষণ বেছে নিন",
+        soaking: "প্রতি ঘণ্টায় প্যাড ভিজে যায়",
+        severePain: "তীব্র ব্যথা",
+        pregBleeding: "গর্ভাবস্থায় রক্তপাত",
+        missed3: "৩ মাস পিরিয়ড নেই",
+        painSex: "সহবাসে ব্যথা",
+        feverPain: "জ্বর + পেলভিক ব্যথা",
+        mildCramps: "হালকা ক্র্যাম্প",
+        breastTender: "স্তনে ব্যথা",
+        checkSymptoms: "গাইডেন্স দেখুন",
+        defaultResultTitle: "আপনি কী অনুভব করছেন তা দিয়ে শুরু করুন",
+        defaultResultText: "ব্যবহারিক পরামর্শ ও সতর্ক লক্ষণ জানতে লক্ষণ নির্বাচন করুন।",
+        urgentTitle: "জরুরি সেবা লাগতে পারে",
+        urgentText: "আপনার নির্বাচনে খুব বেশি রক্তপাত, গর্ভাবস্থায় রক্তপাত, বা জ্বরসহ পেলভিক ব্যথার মতো সতর্ক লক্ষণ আছে। দ্রুত চিকিৎসা পরামর্শ বা জরুরি সেবা নিন।",
+        warningTitle: "ডাক্তারের অ্যাপয়েন্টমেন্ট নিন",
+        warningText: "এই লক্ষণগুলো এন্ডোমেট্রিওসিস, ফাইব্রয়েড, ইনফেকশন, PCOS, থাইরয়েড পরিবর্তন, বা গর্ভাবস্থার সাথে সম্পর্কিত হতে পারে। কারণ নিশ্চিত করতে চিকিৎসক সাহায্য করতে পারেন।",
+        normalTitle: "ট্র্যাক করুন এবং ঘরে যত্ন নিন",
+        normalText: "হালকা সাইকেল-সম্পর্কিত লক্ষণ সাধারণ হতে পারে। সময়, ফ্লো, ব্যথার মাত্রা, ঘুম, মুড ও ট্রিগার লিখে রাখুন।",
+        learnTitle: "প্রশ্ন ও শেখা",
+        askLabel: "শরীর সম্পর্কে ব্যক্তিগতভাবে প্রশ্ন করুন",
+        askPlaceholder: "যেমন: পিরিয়ডের আগে বাদামি স্রাব কি স্বাভাবিক?",
+        askButton: "হেলথ গাইডকে জিজ্ঞেস করুন",
+        aiNotice: "পূর্ণ অ্যাপে উত্তরগুলো চিকিৎসা সূত্রের সাথে মিলিয়ে, রোগ নির্ণয় এড়িয়ে, প্রয়োজন হলে জরুরি সতর্কতা দেখানো উচিত।",
+        q1: "কী হলে রক্তপাত বেশি ধরা হয়?",
+        a1: "খুব দ্রুত প্যাড ভিজে গেলে, এক সপ্তাহের বেশি রক্তপাত হলে, বা বড় ক্লট থাকলে চিকিৎসকের সাথে কথা বলা উচিত।",
+        q2: "স্ট্রেস কি পিরিয়ড বদলাতে পারে?",
+        a2: "হ্যাঁ। স্ট্রেস, ওজন পরিবর্তন, অসুস্থতা, ভ্রমণ, থাইরয়েড সমস্যা, PCOS, গর্ভাবস্থা এবং কিছু ওষুধ সময় বদলাতে পারে।",
+        q3: "কখন ব্যথা স্বাভাবিক নয়?",
+        a3: "ব্যথা দৈনন্দিন কাজ থামিয়ে দিলে, সময়ের সাথে বাড়লে, পিরিয়ড ছাড়া অন্য সময় হলে, বা জ্বরসহ হলে চিকিৎসা দরকার।",
+        navHome: "হোম",
+        navTrack: "ট্র্যাক",
+        navCheck: "চেক",
+        navLearn: "শেখা"
+      }
+    };
+
+    let language = "en";
+
+    function translate(lang) {
+      language = lang;
+      document.documentElement.lang = lang === "bn" ? "bn" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const key = node.dataset.i18n;
+        if (copy[lang][key]) node.textContent = copy[lang][key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+        const key = node.dataset.i18nPlaceholder;
+        if (copy[lang][key]) node.placeholder = copy[lang][key];
+      });
+      document.querySelectorAll("[data-lang]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.lang === lang);
+      });
+      updateResult();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      button.addEventListener("click", () => translate(button.dataset.lang));
+    });
+
+    document.querySelectorAll(".nav button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".nav button").forEach((item) => item.classList.remove("active"));
+        document.querySelectorAll(".screen").forEach((screen) => screen.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.screen).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => chip.classList.toggle("selected"));
+    });
+
+    function updateResult() {
+      const selected = [...document.querySelectorAll("#symptomChips .selected")];
+      const result = document.getElementById("resultBox");
+      if (!selected.length) {
+        result.className = "card result";
+        result.innerHTML = `<h3>${copy[language].defaultResultTitle}</h3><p class="subtle">${copy[language].defaultResultText}</p>`;
+        return;
+      }
+      const risks = selected.map((item) => item.dataset.risk);
+      let level = "normal";
+      if (risks.includes("urgent")) level = "urgent";
+      else if (risks.includes("warning")) level = "warning";
+      const title = copy[language][`${level}Title`];
+      const text = copy[language][`${level}Text`];
+      result.className = `card result ${level === "normal" ? "" : level}`;
+      result.innerHTML = `<h3>${title}</h3><p class="subtle">${text}</p>`;
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", updateResult);
+  </script>
+</body>
+</html>
