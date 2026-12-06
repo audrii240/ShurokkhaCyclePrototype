@@ -4,6 +4,7 @@ Live DEMO:
 Try my prototype here: https://audrii240.github.io/ShurokkhaCyclePrototype/
 
 Future Development: Moving from prototype to a functional application requires three critical steps: 
+
 (1) implementing encrypted local-first data storage so sensitive reproductive health logs remain private on the user's device, 
 
 (2) partnering with OB/GYN clinicians and community health workers to clinically verify all Bangla translations and triage thresholds, and 
